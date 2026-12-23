@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  /* Light Mode (Clean, Minimal, Pastel-Contrast) */
-  --canvas: #f8f9fa;
+  /* Light Mode (Clean, Minimal, Warm Studio Canvas) */
+  --canvas: #f3f3f1;
   --surface: #ffffff;
-  --surface-raised: #f1f3f5;
-  --surface-hover: #f8f9fa;
-  --border: #e2e8f0;
-  --border-subtle: #edf2f7;
-  --text: #0f172a;
-  --muted: #64748b;
-  --accent: #1e293b;
+  --surface-raised: #f4f4f2;
+  --surface-hover: #eaeae7;
+  --border: #e4e4e0;
+  --border-subtle: #eeeeeb;
+  --text: #111827;
+  --muted: #6b7280;
+  --accent: #18181b;
   --accent-contrast: #ffffff;
-  --accent-soft: #f1f5f9;
+  --accent-soft: #f4f4f5;
   --mint: #16a34a;
   --warning: #d97706;
 
@@ -126,4 +126,17 @@ input[type="range"]::-moz-range-thumb {
 @keyframes popIn {
   0% { opacity: 0; transform: scale(0.96); }
   100% { opacity: 1; transform: scale(1); }
+}
+@keyframes swoopIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.animate-swoop {
+  animation: swoopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { ReactNode } from "react";
-import { Sun, Moon, Monitor } from "lucide-react";
+import { Sun, Moon } from "lucide-react";
 import { useTheme } from "@/lib/theme-provider";
 
 export function Field({
@@ -205,43 +205,38 @@ export function Panel({
 }
 
 export function ThemeToggle() {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
+  const isDark = resolvedTheme === "dark";
 
   return (
-    <div className="flex items-center bg-surface border border-border rounded-lg p-0.5 gap-0.5 text-muted shrink-0">
-      <button
-        type="button"
-        onClick={() => setTheme("light")}
-        className={`p-1.5 sm:p-1 rounded-md transition-colors ${
-          theme === "light" ? "bg-surface-raised text-text shadow-xs" : "hover:text-text"
+    <button
+      type="button"
+      onClick={() => setTheme(isDark ? "light" : "dark")}
+      className="relative w-12 h-7 rounded-full bg-surface-raised border border-border/90 p-0.5 flex items-center transition-colors duration-300 ease-out hover:border-muted/60 focus:outline-none shrink-0 shadow-2xs"
+      title={isDark ? "Switch to Light mode" : "Switch to Dark mode"}
+      aria-label={isDark ? "Switch to Light mode" : "Switch to Dark mode"}
+      role="switch"
+      aria-checked={isDark}
+    >
+      {/* Sliding Swoop Thumb */}
+      <span
+        className={`w-5.5 h-5.5 rounded-full bg-surface border border-border/60 shadow-xs flex items-center justify-center transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
+          isDark ? "translate-x-5" : "translate-x-0"
         }`}
-        title="Light mode"
-        aria-label="Light mode"
       >
-        <Sun size={13} />
-      </button>
-      <button
-        type="button"
-        onClick={() => setTheme("dark")}
-        className={`p-1.5 sm:p-1 rounded-md transition-colors ${
-          theme === "dark" ? "bg-surface-raised text-text shadow-xs" : "hover:text-text"
-        }`}
-        title="Dark mode"
-        aria-label="Dark mode"
-      >
-        <Moon size={13} />
-      </button>
-      <button
-        type="button"
-        onClick={() => setTheme("system")}
-        className={`p-1.5 sm:p-1 rounded-md transition-colors ${
-          theme === "system" ? "bg-surface-raised text-text shadow-xs" : "hover:text-text"
-        }`}
-        title="System preference"
-        aria-label="System preference"
-      >
-        <Monitor size={13} />
-      </button>
-    </div>
+        <Sun
+          size={12}
+          className={`absolute text-amber-500 transition-all duration-300 ease-out ${
+            isDark ? "opacity-0 -rotate-90 scale-50" : "opacity-100 rotate-0 scale-100"
+          }`}
+        />
+        <Moon
+          size={12}
+          className={`absolute text-slate-200 transition-all duration-300 ease-out ${
+            isDark ? "opacity-100 rotate-0 scale-100" : "opacity-0 rotate-90 scale-50"
+          }`}
+        />
+      </span>
+    </button>
   );
 }
